@@ -197,7 +197,9 @@ jobs:
       - name: Sync environment
         run: uv sync --locked
       - name: Audit dependencies (pip-audit)
-        run: uv run pip-audit
+        # GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940: Pillow <= 13.0.0 ImageMath overflow has
+        # no patched release on PyPI yet, and habitable never imports PIL.ImageMath (vex.cdx.json).
+        run: uv run pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   build:
     name: build wheel + sdist
