@@ -158,7 +158,10 @@ verify: lock-check lint type cov i18n doc-links markers ## The full merge gate: 
 	@echo "habitable: full gate green on Python $$(uv run python -c 'import sys;print(sys.version.split()[0])')"
 
 audit: ## Dependency vulnerability audit
-	uv run pip-audit
+	# GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (2027-01-01): Pillow <= 13.0.0 ImageMath
+	# integer-division overflow has no patched release on PyPI yet (13.0.0 is latest),
+	# and habitable never imports PIL.ImageMath (see vex.cdx.json).
+	uv run pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
 a11y: ## Accessibility gate: structural + i18n + PWA, then the axe-core browser scan
 	uv run pytest tests/test_app_accessibility.py tests/test_app_i18n.py tests/test_app_pwa.py

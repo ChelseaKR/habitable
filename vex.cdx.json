@@ -1,0 +1,37 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2027-01-01T00:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "habitable",
+      "bom-ref": "pkg:pypi/habitable"
+    }
+  },
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-137940",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9"
+      },
+      "affects": [
+        {
+          "ref": "pkg:pypi/pillow@13.0.0"
+        }
+      ],
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_in_execute_path",
+        "response": [
+          "will_not_fix"
+        ],
+        "detail": "GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 affects PIL.ImageMath integer division and modulo (INT32_MIN / -1 hardware exception) in Pillow <= 13.0.0, and no patched Pillow release exists on PyPI as of 2027-01-01. habitable never imports or calls PIL.ImageMath anywhere in src/. Reassess at quarterly review by 2027-03-31 or retire once Pillow ships a patched release.",
+        "firstIssued": "2027-01-01T00:00:00Z",
+        "lastUpdated": "2027-01-01T00:00:00Z"
+      }
+    }
+  ]
+}

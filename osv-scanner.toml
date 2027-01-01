@@ -1,0 +1,7 @@
+# Waivers for osv-scanner (SECURITY-AND-SUPPLY-CHAIN-STANDARD SEC-11 / SEC-16).
+# Every entry has a reason, a quarterly expiry, and a VEX statement in vex.cdx.json.
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"  # CVE-2026-137940, Pillow <= 13.0.0 ImageMath integer division overflow
+ignoreUntil = 2027-03-31T00:00:00Z
+reason = "No patched Pillow release on PyPI yet (13.0.0 is latest); habitable never imports PIL.ImageMath. See vex.cdx.json."
